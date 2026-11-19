@@ -3,14 +3,15 @@ import type { SheetNavItem } from '../data/sheets';
 
 interface Props {
   items: SheetNavItem[];
+  label?: string;
 }
 
-const { items } = Astro.props;
+const { items, label = 'Trong tờ' } = Astro.props;
 ---
 
 <nav class="page-nav no-print" aria-label="Mục lục trang">
   <div class="container page-nav-inner">
-    <span class="page-nav-label">Trong tờ</span>
+    <span class="page-nav-label">{label}</span>
     {items.map((item, index) => (
       <a class="page-nav-link" href={`#${item.id}`} data-label={item.label}>
         <span class="page-nav-no" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>

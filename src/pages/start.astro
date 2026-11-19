@@ -1,0 +1,687 @@
+---
+import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FigurePanel from '../components/FigurePanel.astro';
+import SectionHead from '../components/SectionHead.astro';
+import StartTurn from '../components/StartTurn.astro';
+import StudyStackVisual from '../components/StudyStackVisual.astro';
+import TableShell from '../components/TableShell.astro';
+import { getSheet } from '../data/sheets';
+import { sitePath } from '../lib/urls';
+import '../styles/start.css';
+
+const reading = getSheet('reading');
+const vocabulary = getSheet('vocabulary');
+const cloze = getSheet('cloze');
+const tenses = getSheet('tenses');
+const grammar = getSheet('grammar');
+const wordForms = getSheet('word-forms');
+const pronunciation = getSheet('pronunciation');
+const mockExam = getSheet('mock-exam');
+
+const pageNav = [
+  { id: 'turn-01', label: 'Nghĩa' },
+  { id: 'turn-02', label: 'Cụm từ' },
+  { id: 'turn-03', label: 'Ngữ pháp' },
+  { id: 'turn-04', label: 'Âm thanh' },
+  { id: 'turn-05', label: 'Lỗi' },
+  { id: 'tong-ket', label: 'Tổng kết' }
+];
+---
+
+<BaseLayout
+  title="Đổi tư duy — Bắt đầu ôn thi lớp 9 | EngPrep"
+  description="Năm chỗ cách học tiếng Anh hay lệch, và cách chỉnh lại: nghĩa trước từ, học cả cụm, ngữ pháp là tín hiệu, tai là thước đo, sai là dữ liệu. Đọc 10 phút trước khi mở 12 tờ ôn thi."
+  current="start"
+  pageNav={pageNav}
+  pageNavLabel="Trong trang"
+  ogImage={sitePath('og/start.png')}
+>
+  <div class="start-page" data-accent="start">
+    <!-- HERO -->
+    <section class="hero start-hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Bắt đầu ở đây · Trước khi ôn</p>
+          <h1>Đổi tư duy,<br>trước khi <span class="marker">ôn</span>.</h1>
+          <p class="hero-lead">
+            12 tờ dạy bạn công thức và dạng đề. Trang này nói về năm chỗ cách học hay lệch,
+            để 12 tờ đó vào đầu dễ hơn. Đọc một lượt mất khoảng 10 phút.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#nen">
+              Bắt đầu đọc
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href={sitePath()}>
+              Xem 12 tờ ôn thi
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </a>
+          </div>
+
+          <dl class="hero-stats">
+            <div><dt>5</dt><dd>chuyển ý</dd></div>
+            <div><dt>10</dt><dd>phút đọc</dd></div>
+            <div><dt>5</dt><dd>bài thử 60 giây</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <StudyStackVisual
+            stackClass="start-stack"
+            noteLabel="Đọc trước"
+            noteTitle="10 phút"
+            note="rồi hãy mở tờ đầu tiên"
+            stampTop="Bắt đầu"
+            stampMiddle="ở đây"
+            stampYear="2026–2027"
+          >
+            <p class="mini-label">Cách học · 5 chuyển ý</p>
+            <div class="start-mini-shelves">
+              <div class="start-mini-shelf">
+                <span class="start-mini-flag">VI</span>
+                <strong>Tiếng Việt</strong>
+                <span class="start-mini-desc">để ngoài từ</span>
+                <div class="start-mini-chips">
+                  <span>hôm qua</span><span>ba</span><span>ngữ cảnh</span>
+                </div>
+              </div>
+              <div class="start-mini-shelf start-mini-shelf--en">
+                <span class="start-mini-flag">EN</span>
+                <strong>Tiếng Anh</strong>
+                <span class="start-mini-desc">đánh dấu ngay</span>
+                <div class="start-mini-chips">
+                  <span>went</span><span>books</span><span>the</span>
+                </div>
+              </div>
+            </div>
+            <div class="mini-rule"></div>
+            <div class="start-mini-flow" aria-hidden="true">
+              <span class="is-bad">dịch từng từ</span>
+              <span>→</span>
+              <span class="is-good">tìm cách nói</span>
+            </div>
+            <p class="mini-example">Cùng một ý, <mark>khác chỗ cất</mark>.</p>
+            <p class="mini-translation">Đọc trước khi làm đề.</p>
+          </StudyStackVisual>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE CLAIM -->
+    <section class="section" id="nen" data-pagefind-title="Nền">
+      <div class="container">
+        <SectionHead kicker="Nền tảng · Đọc trước" title="Cùng một ý, hai chỗ cất.">
+          Tiếng Việt để thông tin ở ngoài từ. Tiếng Anh bắt bạn đánh dấu thông tin đó ngay trong
+          câu. Đó là lý do nhiều câu dịch đúng từng chữ mà vẫn sai.
+          <p slot="aside" class="section-aside"><span>1</span> ý<br><span>5</span> chuyển ý</p>
+        </SectionHead>
+
+        <FigurePanel
+          kicker="Sơ đồ"
+          title="Thông tin nằm ở đâu?"
+          caption="Nhìn cặp nào cũng thấy: tiếng Việt dùng một chữ đứng ngoài, tiếng Anh đánh dấu ngay trong câu. Không phải tiếng Anh khó hơn, chỉ là cất khác chỗ."
+        >
+          <div class="shelf-figure">
+            <div class="shelf-box">
+              <div class="shelf-head">
+                <span class="shelf-flag">VI</span>
+                <strong>Tiếng Việt</strong>
+                <span>để ngoài từ</span>
+              </div>
+              <ul class="shelf-list">
+                <li><span class="shelf-key">thời gian</span><span class="shelf-val is-loose">hôm qua</span></li>
+                <li><span class="shelf-key">số lượng</span><span class="shelf-val is-loose">ba</span></li>
+                <li><span class="shelf-key">xác định</span><span class="shelf-val is-context">ngữ cảnh</span></li>
+                <li><span class="shelf-key">mức độ</span><span class="shelf-val is-loose">rất</span></li>
+              </ul>
+            </div>
+
+            <div class="shelf-join" aria-hidden="true"><span>cùng một ý</span></div>
+
+            <div class="shelf-box shelf-box--en">
+              <div class="shelf-head">
+                <span class="shelf-flag">EN</span>
+                <strong>Tiếng Anh</strong>
+                <span>đánh dấu trong câu</span>
+              </div>
+              <ul class="shelf-list">
+                <li><span class="shelf-key">thời gian</span><span class="shelf-val is-attached">went</span></li>
+                <li><span class="shelf-key">số lượng</span><span class="shelf-val is-attached">books</span></li>
+                <li><span class="shelf-key">xác định</span><span class="shelf-val is-attached">the</span></li>
+                <li><span class="shelf-key">mức độ</span><span class="shelf-val is-attached">really</span></li>
+              </ul>
+            </div>
+          </div>
+        </FigurePanel>
+
+        <div class="claim-copy">
+          <p>
+            Khi dịch, bạn đang bê thông tin từ ngăn này sang ngăn kia. Bê nguyên xi thì có phần
+            rơi lại. <b>I have 15 years old</b> sai không phải vì bạn dốt. Tiếng Việt nói “tôi
+            15 tuổi” mà không cần động từ, nên sang tiếng Anh bạn dễ điền đại một động từ. Nhưng
+            tiếng Anh bắt buộc dùng <b>am</b>: <b>I am 15 years old</b>.
+          </p>
+          <p>
+            Năm chuyển ý dưới đây là năm chỗ việc cất này lộ ra rõ nhất: chọn từ, nhớ từ, dùng
+            ngữ pháp, nghe, và đối xử với lỗi.
+          </p>
+        </div>
+
+        <div class="callout callout--tip start-question">
+          <div>
+            <p class="callout-title">Câu hỏi thay cho “từ này tiếng Anh là gì?”</p>
+            <p><b>Thông tin này tiếng Anh cất ở đâu?</b> Trả lời được câu đó thì bạn thôi dịch từng từ.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 -->
+    <StartTurn
+      id="turn-01"
+      no="01"
+      title="Đừng dịch từng từ."
+      lead="Câu tiếng Việt càng gọn, chỗ tiếng Anh cần càng rõ. Dịch từng từ là cách nhanh nhất để ra câu sai ngữ pháp."
+      aside="<span>1</span> câu thử<br><span>60</span> giây"
+      belief="“Muốn nói câu tiếng Anh, mình phải tìm từ tiếng Anh cho từng từ tiếng Việt.”"
+      why="Từ điển thì đúng là như vậy, mà ở lớp từ vựng cũng được dạy theo từng từ. Cách này giúp bạn đọc hiểu và làm được bài. Nó chỉ dừng ở đúng chỗ bạn cần nói."
+      how="Nói lại ý bằng tiếng Việt cho gọn, rồi hãy dịch. <i>Tôi rất thích tiếng Anh</i> → <i>Tôi thích tiếng Anh nhiều</i> → <b>I like English a lot.</b>"
+      test="Viết một câu tiếng Việt, dịch từng từ, rồi viết câu bạn nghĩ người Anh thật sự nói. So hai câu với nhau."
+      signs={[
+        'Bạn dịch từng từ trong đầu trước khi nói.',
+        'Bạn hiểu nghĩa từng từ mà ghép lại vẫn ra câu sai.',
+        'Bạn thấy mình thiếu từ, nên học thêm từ, mà vẫn thế.'
+      ]}
+      links={[
+        { label: 'Đọc hiểu', href: reading.href },
+        { label: 'Từ vựng & cụm từ', href: vocabulary.href }
+      ]}
+    >
+      <FigurePanel
+        slot="figure"
+        kicker="Máy dịch"
+        title="Từ nào cũng đúng, câu vẫn sai."
+        caption="Tiếng Việt để “rất” trước động từ được. Tiếng Anh thì không, nên phải đổi chỗ hoặc đổi từ."
+      >
+        <div class="word-machine">
+          <p class="machine-source">Tôi rất thích tiếng Anh.</p>
+
+          <div class="machine-lane machine-lane--bad">
+            <span class="machine-label">dịch từng từ</span>
+            <div class="machine-tiles">
+              <span class="machine-tile">I</span>
+              <span class="machine-tile is-bad">very <i aria-hidden="true">✗</i></span>
+              <span class="machine-tile">like</span>
+              <span class="machine-tile">English</span>
+            </div>
+          </div>
+
+          <div class="machine-lane machine-lane--good">
+            <span class="machine-label">người Anh nói</span>
+            <div class="machine-tiles">
+              <span class="machine-tile">I</span>
+              <span class="machine-tile is-good">really <i aria-hidden="true">✓</i></span>
+              <span class="machine-tile">like</span>
+              <span class="machine-tile">English</span>
+            </div>
+          </div>
+
+          <p class="machine-note">
+            <b>very</b> + tính từ: <i>very good</i>. <b>really</b> + động từ: <i>really like</i>.
+          </p>
+        </div>
+      </FigurePanel>
+
+      <Fragment slot="mechanism">
+        <p>
+          Không từ nào sai cả. Chỉ là <b>very</b> không đứng trước động từ. Tiếng Việt để
+          <i> rất</i> trước động từ được, tiếng Anh thì không.
+        </p>
+        <p>
+          Nhưng đây mới là phần quan trọng. Khi dịch, bạn đâu chỉ đổi ngôn ngữ. Bạn đang bê thông
+          tin từ ngăn này sang ngăn kia. Tiếng Việt cất mức độ vào chữ <i>rất</i>, cất thời gian
+          vào <i>hôm qua</i>, cất số lượng vào <i>ba</i>. Tiếng Anh cất mấy thứ đó ở chỗ khác, và
+          không biết chỗ thì câu sẽ rơi mất một phần.
+        </p>
+        <p class="turn-note">
+          <b>Trong đề:</b> gặp câu dài ở đọc hiểu, đừng dịch từng từ. Đọc cả câu rồi hỏi: ý chính
+          là gì? Từ lạ thường không cần dịch nếu bạn nắm ý.
+        </p>
+      </Fragment>
+    </StartTurn>
+
+    <!-- 02 -->
+    <StartTurn
+      id="turn-02"
+      no="02"
+      title="Học một cụm, không học một từ."
+      lead="Biết nghĩa của <i>decision</i> chưa đủ để dùng. Người Anh nói <b>make a decision</b>, và đề cũng hỏi theo cụm."
+      aside="<span>4</span> cặp dễ nhầm<br><span>1</span> cách ghi"
+      belief="“Từ này mình biết rồi, nhìn vào là nhận ra nghĩa.”"
+      why="Nhận ra là cảm giác rất giống biết. Flashcard một chiều luyện đúng cảm giác đó, nên bạn thấy mình tiến nhanh. Đọc cũng chỉ cần nhận ra, nên đọc lúc nào cũng thấy giỏi hơn nói. Cảm giác đó không sai, nó chỉ đo một thứ khác."
+      how="Trong vở, đừng ghi một từ. Ghi cụm nhỏ nhất mà người Anh thật sự nói: không ghi <i>decision</i>, ghi <i>make a decision</i>. Lúc ôn thì che phần tiếng Anh lại, lấy cụm ra thành câu."
+      test="Chọn năm từ vừa gặp hôm nay. Che tiếng Anh, đặt đồng hồ năm giây, nói thành câu và nói cả cụm. Quá năm giây là từ đó chưa thuộc."
+      signs={[
+        'Bạn nhận ra từ khi đọc, mà nói thì không lấy ra được.',
+        'Bạn biết nghĩa từng từ, mà ghép lại thì người Anh bảo sai.',
+        'Bạn ôn flashcard đều, mà vẫn quên đúng lúc cần.'
+      ]}
+      links={[
+        { label: 'Từ vựng & cụm từ', href: vocabulary.href },
+        { label: 'Điền khuyết', href: cloze.href }
+      ]}
+      alt
+    >
+      <FigurePanel
+        slot="figure"
+        kicker="Ba mức"
+        title="Từ → cụm → câu."
+        caption="Cụm càng dài thì càng ít từ phải nghĩ khi nói. Người bản ngữ lấy nguyên cụm ra, không ghép lại từ đầu."
+      >
+        <div class="chunk-ladder">
+          <div class="chunk-step">
+            <div class="chunk-bar chunk-bar--1"><code>decision</code></div>
+            <span class="chunk-note">biết nghĩa</span>
+          </div>
+          <div class="chunk-step">
+            <div class="chunk-bar chunk-bar--2"><code>make a decision</code></div>
+            <span class="chunk-note">dùng được</span>
+          </div>
+          <div class="chunk-step">
+            <div class="chunk-bar chunk-bar--3"><code>make a difficult decision</code></div>
+            <span class="chunk-note">nói được ý</span>
+          </div>
+        </div>
+      </FigurePanel>
+
+      <Fragment slot="mechanism">
+        <p>
+          Nhận ra với lấy ra là hai việc khác nhau. Bạn có thể nhận ra 5.000 từ mà chỉ lấy ra
+          được 800. Đó là lý do rất nhiều người “học nhiều mà nói vẫn kém”. Họ không kém, họ chỉ
+          chưa luyện chiều khó.
+        </p>
+        <p>
+          Có bốn mức: nhận ra, hiểu, dùng khi có người gợi ý, và tự lấy ra. Trường dừng ở hai mức
+          đầu, bài kiểm tra đo mức thứ ba, còn dùng được tiếng Anh thì sống ở mức thứ tư.
+        </p>
+        <p class="turn-note">
+          <b>Trong đề:</b> phần từ vựng và điền khuyết hỏi cụm, không hỏi từ rời.
+          <b>make a decision</b>, <b>heavy rain</b>, <b>good at</b>, <b>look after</b>.
+        </p>
+      </Fragment>
+
+      <TableShell
+        slot="extra"
+        wrapperClass="table-shell"
+        tableClass="data-table start-swap-table"
+        caption="Các cặp từ hay ghép sai"
+      >
+        <thead>
+          <tr>
+            <th scope="col">Bạn ghép</th>
+            <th scope="col">Người Anh nói</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="is-wrong">do a decision</span></td><td><b>make a decision</b></td></tr>
+          <tr><td><span class="is-wrong">make homework</span></td><td><b>do homework</b></td></tr>
+          <tr><td><span class="is-wrong">big rain</span></td><td><b>heavy rain</b></td></tr>
+          <tr><td><span class="is-wrong">good in English</span></td><td><b>good at English</b></td></tr>
+        </tbody>
+      </TableShell>
+    </StartTurn>
+
+    <!-- 03 -->
+    <StartTurn
+      id="turn-03"
+      no="03"
+      title="Ngữ pháp là tín hiệu, không phải luật."
+      lead="Mỗi đuôi từ, mạo từ, trợ động từ đều đang nói một điều mà tiếng Việt để người nghe tự hiểu."
+      aside="<span>5</span> tín hiệu<br><span>1</span> câu hỏi"
+      belief="“Ngữ pháp là một bộ luật phải học thuộc, mà nhiều chỗ chẳng có lý gì.”"
+      why="Có chỗ vô lý thật: động từ bất quy tắc, giới từ không theo luật nào. Ở lớp lại dạy thành công thức kèm ngoại lệ, nên cảm giác “phải nhớ” là đúng. Nhưng nó chỉ đúng với hình thức. Lý do thì khác."
+      how="Gặp quy tắc thấy vô lý, đừng hỏi “vì sao phải thế”. Hỏi: tiếng Anh đang nói cho bạn biết điều gì mà tiếng Việt để bạn tự hiểu? Trả lời được câu đó thì nhớ ý, khỏi nhớ đuôi."
+      test="Viết “Tôi thích sách” thành hai câu tiếng Anh. Chỉ viết được một câu là bạn vừa bỏ qua một quyết định mà tiếng Anh bắt buộc."
+      signs={[
+        'Bạn học thuộc công thức, làm bài đúng, rồi quên.',
+        'Bạn thấy mạo từ với giới từ là mấy chỗ “không có lý”.',
+        'Bạn làm bài tập đúng, mà nói thì rơi mất đuôi từ.'
+      ]}
+      links={[
+        { label: '12 thì', href: tenses.href },
+        { label: 'Ngữ pháp cốt lõi', href: grammar.href },
+        { label: 'Từ loại', href: wordForms.href }
+      ]}
+    >
+      <FigurePanel
+        slot="figure"
+        kicker="Một câu, hai lựa chọn"
+        title="Tiếng Anh bắt bạn chọn."
+        caption="Tiếng Việt để bạn tự hiểu. Tiếng Anh không cho để trống như thế, nó bắt bạn quyết định ngay trong câu."
+      >
+        <div class="signal-branch">
+          <p class="branch-source">Tôi thích sách.</p>
+          <div class="branch-split" aria-hidden="true"><span></span></div>
+
+          <div class="branch-row">
+            <div class="branch-card">
+              <span class="branch-no">1</span>
+              <p class="branch-en">I like <mark>books</mark>.</p>
+              <span class="branch-note">sách nói chung</span>
+            </div>
+            <div class="branch-card">
+              <span class="branch-no">2</span>
+              <p class="branch-en">I like <mark>the book</mark>.</p>
+              <span class="branch-note">quyển sách đang nói tới</span>
+            </div>
+          </div>
+        </div>
+      </FigurePanel>
+
+      <Fragment slot="mechanism">
+        <p>
+          Lấy câu <b>Tôi thích sách</b>. Tiếng Việt để vậy là đủ, người nghe tự hiểu là sách nói
+          chung. Tiếng Anh thì không cho để trống như thế, nó bắt bạn chọn: <b>I like books</b>
+          (sách nói chung) hay <b>I like the book</b> (quyển sách đang nói tới).
+        </p>
+        <p>
+          Mạo từ đâu phải để trang trí. Nó là chỗ tiếng Anh bắt bạn quyết định một điều mà tiếng
+          Việt để bạn tự hiểu.
+        </p>
+        <p class="turn-note">
+          <b>Trong đề:</b> câu 5–12 hay hỏi đúng chỗ này: chọn dạng từ, chọn thì, chọn mạo từ.
+          Đừng học thuộc công thức; hỏi tín hiệu đó đang nói gì.
+        </p>
+      </Fragment>
+
+      <TableShell
+        slot="extra"
+        wrapperClass="table-shell"
+        tableClass="data-table start-signal-table"
+        caption="Tín hiệu ngữ pháp và chỗ tiếng Việt để thông tin"
+      >
+        <thead>
+          <tr>
+            <th scope="col">Tiếng Anh đánh dấu</th>
+            <th scope="col">Tiếng Việt để ở đâu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>-s</code> số nhiều</td><td>ở “ba”, “nhiều”, “các”</td></tr>
+          <tr><td><code>-ed</code> quá khứ</td><td>ở “hôm qua”, “đã”</td></tr>
+          <tr><td><code>a / the</code></td><td>ở ngữ cảnh, người nghe tự hiểu</td></tr>
+          <tr><td>Chủ ngữ bắt buộc</td><td>ở ngữ cảnh, có thể bỏ</td></tr>
+          <tr><td>Trọng âm của từ</td><td>ở thanh điệu và âm tiết</td></tr>
+        </tbody>
+      </TableShell>
+    </StartTurn>
+
+    <!-- 04 -->
+    <StartTurn
+      id="turn-04"
+      no="04"
+      title="Nghe ra trước, nói đúng sau."
+      lead="Câu 1–4 hỏi phát âm và trọng âm. Muốn làm đúng, tai phải tách được hai từ khác nhau trước khi miệng đọc đúng."
+      aside="<span>2</span> nhịp<br><span>4</span> câu đầu"
+      belief="“Câu đúng nghĩa là câu đúng.” Và: “Phải có giọng Mỹ mới nói tốt.”"
+      why="Nghĩa là thứ duy nhất bạn kiểm tra được, nên nó thành thước đo. Còn giọng thì bạn nghe ra ngay ở người khác, nên bạn tưởng đó cũng là thứ người ta nghe thấy ở mình trước tiên. Cả hai kết luận đều dễ hiểu."
+      how="Nghe trước, nói sau. Với mỗi cặp âm, việc đầu tiên không phải đọc cho đúng, mà là nghe ra hai từ khác nhau. Tai tách được rồi thì miệng thường theo, vì bạn đã có cái để hướng tới."
+      test="Đọc to “I can go” và “I can't go”. Nếu với chính bạn hai câu nghe như nhau thì bắt đầu từ đó."
+      signs={[
+        'Bạn nghe không ra một từ mà bạn biết chắc là mình biết.',
+        'Bạn đọc đều từng âm tiết, nghe mất nhịp.',
+        'Bạn không phân biệt được <i>ship</i> với <i>sheep</i> khi nghe.'
+      ]}
+      links={[
+        { label: 'Phát âm & trọng âm', href: pronunciation.href }
+      ]}
+      alt
+    >
+      <FigurePanel
+        slot="figure"
+        kicker="Nhịp"
+        title="Tiếng Việt đếm âm tiết, tiếng Anh đếm trọng âm."
+        caption="Tiếng Việt đọc đều ba âm tiết. Tiếng Anh chỉ có hai nhịp, và chữ “to” gần như biến mất."
+      >
+        <div class="rhythm-figure">
+          <div class="rhythm-row">
+            <span class="rhythm-lang">Tiếng Việt</span>
+            <div class="rhythm-blocks">
+              <span>tôi</span><span>muốn</span><span>đi</span>
+            </div>
+            <span class="rhythm-note">đều, rõ</span>
+          </div>
+
+          <div class="rhythm-row rhythm-row--en">
+            <span class="rhythm-lang">Tiếng Anh</span>
+            <div class="rhythm-blocks">
+              <span class="is-weak">I</span>
+              <span class="is-strong">WANT</span>
+              <span class="is-weak is-lost">to</span>
+              <span class="is-strong">GO</span>
+            </div>
+            <span class="rhythm-note">hai nhịp, “to” bị nuốt</span>
+          </div>
+        </div>
+      </FigurePanel>
+
+      <Fragment slot="mechanism">
+        <p>
+          Khi nghe, bạn chờ những âm tiết đều nhau mà không có. Khi nói, bạn đọc đều từng âm
+          tiết, và người nghe không nhận ra từ.
+        </p>
+        <p>
+          Thêm một chỗ nữa. Tiếng Việt chỉ cho một số phụ âm đứng cuối vần: <code>-p</code>,
+          <code>-t</code>, <code>-c</code>, <code>-ch</code>, <code>-m</code>, <code>-n</code>,
+          <code>-ng</code>, <code>-nh</code>. Nên <code>/s/</code>, <code>/z/</code>,
+          <code>/t/</code>, <code>/d/</code> ở cuối từ tiếng Anh thường bị bỏ đi:
+          <b>book</b> thay vì <b>books</b>, <b>work</b> thay vì <b>worked</b>.
+        </p>
+        <p class="turn-note">
+          <b>Trong đề:</b> <code>-ed</code>: watched <code>/t/</code>, played <code>/d/</code>,
+          needed <code>/ɪd/</code>. <code>-s</code>: books <code>/s/</code>, plays
+          <code>/z/</code>, watches <code>/ɪz/</code>. Trọng âm: <b>PHO</b>tograph →
+          pho<b>TOG</b>raphy.
+        </p>
+      </Fragment>
+    </StartTurn>
+
+    <!-- 05 -->
+    <StartTurn
+      id="turn-05"
+      no="05"
+      title="Sai một lần, sửa một chỗ."
+      lead="Đừng đợi chắc mới nói. Nói nhiều mà sai nhiều thường tiến nhanh hơn nói ít mà đúng, vì có nhiều dữ liệu hơn để sửa."
+      aside="<span>4</span> câu hỏi<br><span>1</span> lỗi / tuần"
+      belief="“Nói sai là mất mặt, thôi chỉ nói khi chắc.”"
+      why="Ở lớp, lỗi bị trừ điểm. Người lớn sửa bạn giữa câu. Nói sai trước mặt người khác thì thật sự khó chịu, mà không phải bạn yếu đâu, ai đang học cũng vậy. Né lỗi là cách xử lý hợp lý. Nó chỉ có một cái giá."
+      how="Giữ một sổ lỗi bốn cột: câu đã nói, lỗi, quy tắc, câu đúng. Cột câu đúng quan trọng nhất, vì lần sau bạn nhớ cái mình đã viết chứ không nhớ số câu."
+      test="Nói một phút về việc bạn làm hôm nay, ghi âm lại. Nghe lại rồi chọn đúng một lỗi để sửa, không phải mười. Sửa xong một lỗi có giá hơn nhận ra mười lỗi."
+      signs={[
+        'Bạn im khi không chắc, rồi thấy tiếc.',
+        'Bạn sửa một lỗi xong, tháng sau vẫn mắc lại.',
+        'Bạn thấy nói tiếng Anh là một việc căng thẳng.'
+      ]}
+      links={[
+        { label: 'Thi thử 24 câu', href: mockExam.href },
+        { label: 'Ngữ pháp cốt lõi', href: grammar.href }
+      ]}
+    >
+      <FigurePanel
+        slot="figure"
+        kicker="Vòng lặp"
+        title="Đừng sửa mười lỗi một lúc."
+        caption="Đừng dừng ở câu hỏi thứ tư. Câu thứ ba mới là câu giúp bạn thôi mắc lại, vì nó chỉ ra cơ chế chứ không chỉ ra đáp án."
+      >
+        <div class="error-loop">
+          <div class="loop-step">
+            <span class="loop-no">1</span>
+            <strong>Nói</strong>
+            <small>một phút, ghi âm</small>
+          </div>
+          <span class="loop-arrow" aria-hidden="true">→</span>
+          <div class="loop-step">
+            <span class="loop-no">2</span>
+            <strong>Ghi lỗi</strong>
+            <small>đúng một lỗi</small>
+          </div>
+          <span class="loop-arrow" aria-hidden="true">→</span>
+          <div class="loop-step is-key">
+            <span class="loop-no">3</span>
+            <strong>Hỏi 4 câu</strong>
+            <small>câu 3 là câu chính</small>
+          </div>
+          <span class="loop-arrow" aria-hidden="true">→</span>
+          <div class="loop-step">
+            <span class="loop-no">4</span>
+            <strong>Sửa</strong>
+            <small>rồi nói lại</small>
+          </div>
+        </div>
+        <div class="loop-return">
+          <span aria-hidden="true">↺</span> làm lại, không sửa mười lỗi một lúc
+        </div>
+      </FigurePanel>
+
+      <Fragment slot="mechanism">
+        <p>
+          Bị sửa thì đừng học thuộc câu đúng. Hỏi bốn câu:
+        </p>
+        <ol class="turn-questions">
+          <li>Mình muốn nói gì?</li>
+          <li>Mình đã nói gì?</li>
+          <li class="is-key">Tiếng Việt khiến mình nói thế ở chỗ nào?</li>
+          <li>Quy tắc tiếng Anh ở đây là gì?</li>
+        </ol>
+        <p>
+          Câu thứ ba là câu quan trọng nhất, vì nó chỉ ra cơ chế. Học thuộc câu đúng chỉ sửa
+          được một câu; hiểu cơ chế thì sửa được cả một nhóm câu.
+        </p>
+        <p>
+          Một điều ít ai nói: lỗi lúc nói với lỗi lúc viết phải xử lý khác nhau. Đang luyện nói
+          trôi chảy thì đừng sửa giữa câu, xong câu hãy sửa. Sửa giữa câu dạy bạn ngừng lại để
+          kiểm tra, mà đó chính là thói quen làm bạn chậm.
+        </p>
+        <p class="turn-note">
+          <b>Trong đề:</b> làm đề xong, đừng chỉ xem đúng/sai. Ghi lại lỗi, tìm cơ chế, rồi làm
+          lại đúng câu đó. Đề thi thử có thống kê theo kỹ năng để biết chỗ nào cần quay lại.
+        </p>
+      </Fragment>
+    </StartTurn>
+
+    <!-- RECAP -->
+    <section class="section start-recap" id="tong-ket" data-pagefind-title="Tổng kết">
+      <div class="container">
+        <SectionHead kicker="Tổng kết" title="Năm câu, một việc.">
+          Đọc lại trang này sau một tuần. Chọn một dòng ở bảng dưới, làm đủ bảy ngày.
+          <p slot="aside" class="section-aside"><span>5</span> câu<br><span>7</span> ngày</p>
+        </SectionHead>
+
+        <div class="recap-grid">
+          <a class="recap-card" href="#turn-01">
+            <span class="recap-no">01</span>
+            <p>Đừng tìm từ. Tìm cách nói.</p>
+            <span class="recap-link">Xem lại <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="recap-card" href="#turn-02">
+            <span class="recap-no">02</span>
+            <p>Một từ bạn không dùng được thì chưa phải là từ bạn biết.</p>
+            <span class="recap-link">Xem lại <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="recap-card" href="#turn-03">
+            <span class="recap-no">03</span>
+            <p>Mỗi quy tắc khó chịu là một thông tin mà tiếng Việt không phải nói ra.</p>
+            <span class="recap-link">Xem lại <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="recap-card" href="#turn-04">
+            <span class="recap-no">04</span>
+            <p>Không phải giọng Mỹ. Là tai nghe ra và miệng tạo ra khác biệt.</p>
+            <span class="recap-link">Xem lại <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="recap-card" href="#turn-05">
+            <span class="recap-no">05</span>
+            <p>Lỗi là chỗ hệ thống chưa khớp, không phải bằng chứng bạn không học được.</p>
+            <span class="recap-link">Xem lại <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+
+        <div class="section-head start-subhead">
+          <div>
+            <p class="section-kicker">Đổi một dòng</p>
+            <h2>Chọn một việc, làm bảy ngày.</h2>
+            <p>Dòng nào cũng là một thay đổi nhỏ trong việc bạn vẫn làm hằng ngày. Không cần thêm thời gian, chỉ cần làm khác đi.</p>
+          </div>
+        </div>
+
+        <TableShell
+          wrapperClass="table-shell"
+          tableClass="data-table start-habit-table"
+          caption="Năm thay đổi nhỏ trong cách học"
+        >
+          <thead>
+            <tr>
+              <th scope="col">Việc</th>
+              <th scope="col">Thay vì</th>
+              <th scope="col">Làm thế này</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ghi từ mới</td>
+              <td><span class="is-wrong">ghi một từ</span></td>
+              <td>ghi cả cụm: <b>make a decision</b></td>
+            </tr>
+            <tr>
+              <td>Lúc bí câu</td>
+              <td><span class="is-wrong">dịch từng từ</span></td>
+              <td>nói lại ý bằng tiếng Việt cho gọn</td>
+            </tr>
+            <tr>
+              <td>Gặp quy tắc vô lý</td>
+              <td><span class="is-wrong">học thuộc công thức</span></td>
+              <td>hỏi nó đang mang thông tin gì</td>
+            </tr>
+            <tr>
+              <td>Lúc ôn từ</td>
+              <td><span class="is-wrong">nhìn phần tiếng Anh</span></td>
+              <td>che lại, lấy ra thành câu</td>
+            </tr>
+            <tr>
+              <td>Lúc nghe</td>
+              <td><span class="is-wrong">đọc chữ trong đầu</span></td>
+              <td>nghe nhịp với trọng âm</td>
+            </tr>
+          </tbody>
+        </TableShell>
+
+
+        <div class="start-cta">
+          <div>
+            <p class="start-cta-kicker">Bước tiếp theo</p>
+            <h2>Chọn tờ đầu tiên.</h2>
+            <p>
+              Đừng chọn cả năm chuyển ý cùng lúc. Chọn một tờ, làm một bài, rồi quay lại đây
+              khi thấy mình đang dịch trong đầu.
+            </p>
+          </div>
+          <div class="start-cta-actions">
+            <a class="btn btn-primary" href={tenses.href}>Ôn 12 thì</a>
+            <a class="btn btn-ghost" href={vocabulary.href}>Học cụm từ</a>
+            <a class="btn btn-ghost" href={mockExam.href}>Thi thử 24 câu</a>
+          </div>
+        </div>
+
+        <p class="start-print-note">
+          Cần bản giấy? Dùng nút <b>In trang này</b> ở góc trên. Trang tự in theo A4, không cần
+          cài thêm gì.
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

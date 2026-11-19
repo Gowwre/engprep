@@ -4,6 +4,8 @@ Bộ tờ ôn thi tiếng Anh lớp 9, xây bằng [Astro](https://astro.build/)
 
 **Live:** https://gowwre.github.io/engprep/
 
+Ngoài 12 tờ ôn thi, site có một trang mở đầu tại `/start/`: **Đổi cách nghĩ**, đọc khoảng 10 phút trước khi chọn tờ. Trang này không nằm trong registry 12 tờ và không có câu hỏi luyện tập.
+
 ## Chạy local
 
 ```bash
@@ -33,6 +35,17 @@ npm run qa:search
 ```
 
 `qa:links` kiểm tra anchor nội bộ bị thiếu và id trùng trong toàn bộ trang đã build. `qa:search` kiểm tra chỉ mục Pagefind và các marker tìm kiếm trên 12 tờ.
+
+## Cẩm nang mở đầu
+
+`/start/` là trang bắc cầu, không phải tờ thứ 13. Nó giữ một luận điểm (hai ngôn ngữ cất thông tin ở hai chỗ) và năm chuyển ý; mỗi chuyển ý có một sơ đồ, một bài thử 60 giây và link về tờ liên quan.
+
+- Nội dung: `src/pages/start.astro`.
+- Khung từng chuyển ý: `src/components/StartTurn.astro`.
+- Style và sơ đồ: `src/styles/start.css`.
+- Accent: `start` (cocoa), khai báo trong `src/styles/tokens.css`.
+
+Trang được dẫn từ band `#start` ở trang chủ và mục “Đổi cách nghĩ” ở footer. Không thêm vào `src/data/sheets.ts` để số tờ vẫn là 12.
 
 ## Bản in / PDF
 
@@ -150,6 +163,7 @@ src/
 │   ├── SiteFooter.astro
 │   ├── SiteHeader.astro
 │   ├── StepCard.astro     # thẻ bước làm bài có số thứ tự
+│   ├── StartTurn.astro    # khung một chuyển ý của cẩm nang /start/
 │   ├── StudyStackVisual.astro # thẻ hero, sticky note và stamp
 │   ├── TableShell.astro   # wrapper + caption + hint cho bảng
 │   ├── TenseCard.astro    # thẻ công thức một thì
@@ -165,7 +179,7 @@ src/
 │   ├── PrintLayout.astro  # layout tối giản cho bản in
 │   └── SheetLayout.astro  # hero + page nav cho một tờ
 ├── lib/
-│   ├── accents.ts         # mapping accent cho header, home, OG
+│   ├── accents.ts         # mapping accent cho 12 tờ (header, home, OG)
 │   ├── tts.js             # chuẩn hoá từ và tên file audio dùng chung
 │   └── urls.ts            # helper link có hỗ trợ base
 ├── pages/
@@ -174,6 +188,7 @@ src/
 │   ├── og/
 │   │   └── [slug].astro   # render ảnh Open Graph 1200×630
 │   ├── design-system.astro # style guide sống (noindex)
+│   ├── start.astro        # cẩm nang mở đầu /start/
 │   └── <slug>.astro       # một page cho mỗi tờ
 ├── scripts/
 │   ├── lib/
@@ -201,6 +216,7 @@ src/
     ├── styles.css         # layout, header/footer, hero, quiz shell, 12 thì
     ├── og.css             # style cho ảnh Open Graph
     ├── design-system.css  # layout riêng của trang style guide
+    ├── start.css          # style + sơ đồ của cẩm nang /start/
     └── <slug>.css         # style riêng, chỉ load ở page tương ứng
 ```
 

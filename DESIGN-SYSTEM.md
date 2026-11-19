@@ -81,8 +81,9 @@ Mapping nằm ở `src/styles/tokens.css` và `src/lib/accents.ts`:
 | `grammar` | Ngữ pháp |
 | `sentence` | Sắp xếp câu |
 | `mock` | Thi thử |
+| `start` | Đổi cách nghĩ (trang mở đầu, không phải tờ) |
 
-`src/lib/accents.ts` giữ thêm giá trị hex cho ảnh Open Graph.
+`src/lib/accents.ts` giữ thêm giá trị hex cho ảnh Open Graph. Riêng `start` là accent của trang mở đầu `/start/`, dùng họ cocoa; ảnh OG của trang dùng cùng bộ hex cocoa và không nằm trong `accents.ts` vì không phải tờ ôn thi.
 
 ### 2.4. Dark và print
 

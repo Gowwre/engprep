@@ -4,11 +4,15 @@ import { getSheet, sheets, totalQuestions, type SheetSlug } from '../../data/she
 import { accents } from '../../lib/accents';
 import '../../styles/og.css';
 
-type OgProps = { kind: 'home' } | { kind: 'sheet'; sheetSlug: SheetSlug };
+type OgProps =
+  | { kind: 'home' }
+  | { kind: 'sheet'; sheetSlug: SheetSlug }
+  | { kind: 'start' };
 
 export function getStaticPaths() {
   return [
     { params: { slug: 'home' }, props: { kind: 'home' as const } },
+    { params: { slug: 'start' }, props: { kind: 'start' as const } },
     ...sheets.map((sheet) => ({
       params: { slug: sheet.slug },
       props: { kind: 'sheet' as const, sheetSlug: sheet.slug }
@@ -18,31 +22,73 @@ export function getStaticPaths() {
 
 const props = Astro.props as OgProps;
 const isHome = props.kind === 'home';
+const isStart = props.kind === 'start';
 const sheet = props.kind === 'sheet' ? getSheet(props.sheetSlug) : null;
 
-const accent = sheet ? accents[sheet.accent].hex : accents.tenses.hex;
-const pageTitle = sheet ? sheet.title : 'Mười hai tờ, một chỗ ôn thi.';
-const displayTitle = isHome ? 'Mười hai tờ,<br>một chỗ ôn thi.' : pageTitle;
-const kicker = sheet ? sheet.cardNo : 'TỜ ÔN THI · LỚP 9';
-const lead = sheet
-  ? sheet.lead
-  : '12 thì, giới từ, từ loại, đọc hiểu, phát âm, viết lại câu, từ vựng, điền khuyết, biển báo, ngữ pháp, phần VI và đề thi thử 24 câu.';
-const eyebrow = sheet ? sheet.hero.eyebrow : 'Global Success 9 · Ôn thi vào 10';
-const stats = sheet
-  ? sheet.hero.stats
-  : [
-      { value: String(sheets.length), label: 'tờ ôn thi' },
-      { value: String(totalQuestions), label: 'câu luyện tập' },
-      { value: 'A4', label: 'in được' }
-    ];
-const titleSize = isHome ? 60 : pageTitle.length > 29 ? 52 : pageTitle.length > 22 ? 56 : 60;
-const panelSections = sheet ? sheet.sections.filter((item) => item.id !== 'quiz').slice(0, 5) : [];
-const panelPreview = sheet ? sheet.preview.slice(0, 3) : [];
+const startAccent = { main: '#7a5230', bg: '#f0e6da', line: '#d9c2a9' };
+const accent = isStart ? startAccent : sheet ? accents[sheet.accent].hex : accents.tenses.hex;
+const pageTitle = isStart
+  ? 'Đổi cách nghĩ'
+  : sheet
+    ? sheet.title
+    : 'Mười hai tờ, một chỗ ôn thi.';
+const displayTitle = isHome
+  ? 'Mười hai tờ,<br>một chỗ ôn thi.'
+  : isStart
+    ? 'Đổi cách nghĩ,<br>trước khi ôn.'
+    : pageTitle;
+const kicker = isStart
+  ? 'BẮT ĐẦU Ở ĐÂY · 10 PHÚT'
+  : sheet
+    ? sheet.cardNo
+    : 'TỜ ÔN THI · LỚP 9';
+const lead = isStart
+  ? 'Năm chỗ cách học tiếng Anh hay lệch, và cách chỉnh lại. Đọc một lượt, rồi chọn tờ để ôn.'
+  : sheet
+    ? sheet.lead
+    : '12 thì, giới từ, từ loại, đọc hiểu, phát âm, viết lại câu, từ vựng, điền khuyết, biển báo, ngữ pháp, phần VI và đề thi thử 24 câu.';
+const eyebrow = isStart
+  ? 'Trước khi mở 12 tờ'
+  : sheet
+    ? sheet.hero.eyebrow
+    : 'Global Success 9 · Ôn thi vào 10';
+const stats = isStart
+  ? [
+      { value: '5', label: 'chuyển ý' },
+      { value: '10', label: 'phút đọc' },
+      { value: '5', label: 'bài thử' }
+    ]
+  : sheet
+    ? sheet.hero.stats
+    : [
+        { value: String(sheets.length), label: 'tờ ôn thi' },
+        { value: String(totalQuestions), label: 'câu luyện tập' },
+        { value: 'A4', label: 'in được' }
+      ];
+const titleSize = isHome || isStart ? 60 : pageTitle.length > 29 ? 52 : pageTitle.length > 22 ? 56 : 60;
+const panelSections = isStart
+  ? [
+      { id: '01', label: 'Nghĩa trước, từ sau' },
+      { id: '02', label: 'Một từ, cả một cụm' },
+      { id: '03', label: 'Ngữ pháp là tín hiệu' },
+      { id: '04', label: 'Tai là thước đo' },
+      { id: '05', label: 'Sai là dữ liệu' }
+    ]
+  : sheet
+    ? sheet.sections.filter((item) => item.id !== 'quiz').slice(0, 5)
+    : [];
+const panelPreview = isStart
+  ? ['rất → really', 'make a decision', 'the book', 'WANT · to', 'lỗi → cơ chế']
+  : sheet
+    ? sheet.preview.slice(0, 3)
+    : [];
 const sheetIndex = sheet ? sheets.findIndex((item) => item.slug === sheet.slug) : -1;
 const footnote =
   sheet?.slug === 'mock-exam'
     ? 'Làm trên web · Đồng hồ 45 phút · Chấm tự động'
-    : 'In được khổ A4 · Dùng offline · Giải thích tiếng Việt';
+    : isStart
+      ? 'Đọc 10 phút · 5 bài thử 60 giây · Không cần cài gì'
+      : 'In được khổ A4 · Dùng offline · Giải thích tiếng Việt';
 
 const homeRule = `linear-gradient(90deg, ${sheets
   .map((item, index) => {
@@ -54,7 +100,9 @@ const homeRule = `linear-gradient(90deg, ${sheets
   .join(', ')})`;
 const ruleBackground = sheet
   ? `linear-gradient(90deg, ${accent.main} 0 82%, #e0a92f 82% 100%)`
-  : homeRule;
+  : isHome
+    ? homeRule
+    : `linear-gradient(90deg, ${accent.main} 0 82%, #e0a92f 82% 100%)`;
 ---
 
 <!doctype html>
@@ -70,7 +118,7 @@ const ruleBackground = sheet
       class="og-page"
       style={`--accent:${accent.main};--accent-bg:${accent.bg};--accent-line:${accent.line};`}
     >
-      <div class="og-watermark" aria-hidden="true">{sheet ? sheet.cardNo.split(' ')[0] : 'EP'}</div>
+      <div class="og-watermark" aria-hidden="true">{isStart ? '00' : sheet ? sheet.cardNo.split(' ')[0] : 'EP'}</div>
       <div class="og-top-rule" style={`background:${ruleBackground}`} aria-hidden="true"></div>
 
       <header class="og-brand-row">
@@ -87,11 +135,11 @@ const ruleBackground = sheet
       <section class="og-copy" style={`--title-size:${titleSize}px`}>
         <p class="og-kicker">{kicker}</p>
         <h1 class="og-title">
-          {isHome ? <Fragment set:html={displayTitle} /> : pageTitle}
+          {isHome || isStart ? <Fragment set:html={displayTitle} /> : pageTitle}
         </h1>
         <p class="og-lead">{lead}</p>
 
-        <div class="og-stats" aria-label="Thông tin tờ ôn thi">
+        <div class="og-stats" aria-label={isStart ? 'Thông tin cẩm nang' : 'Thông tin tờ ôn thi'}>
           {stats.map((stat) => (
             <div class="og-stat">
               <strong>{stat.value}</strong>
@@ -101,11 +149,11 @@ const ruleBackground = sheet
         </div>
       </section>
 
-      <aside class="og-panel" aria-label={isHome ? 'Danh sách 12 tờ ôn thi' : 'Nội dung chính của tờ'}>
+      <aside class="og-panel" aria-label={isHome ? 'Danh sách 12 tờ ôn thi' : isStart ? 'Nội dung cẩm nang' : 'Nội dung chính của tờ'}>
         <div class="og-panel-card">
           <div class="og-panel-head">
-            <span class="og-panel-kicker">{isHome ? 'Bộ tài liệu' : 'Trong tờ này'}</span>
-            <span class="og-badge">{isHome ? `${sheets.length} tờ` : sheet?.badge}</span>
+            <span class="og-panel-kicker">{isHome ? 'Bộ tài liệu' : isStart ? 'Năm chuyển ý' : 'Trong tờ này'}</span>
+            <span class="og-badge">{isHome ? `${sheets.length} tờ` : isStart ? '10 phút' : sheet?.badge}</span>
           </div>
 
           {isHome ? (
@@ -136,23 +184,25 @@ const ruleBackground = sheet
               <div class="og-chips">
                 {panelPreview.map((item) => <span class="og-chip">{item}</span>)}
               </div>
-              <div class="og-set-progress" aria-hidden="true">
-                <span class="og-set-label">
-                  Tờ {String(sheetIndex + 1).padStart(2, '0')} / {String(sheets.length).padStart(2, '0')}
-                </span>
-                <span class="og-set-dots">
-                  {sheets.map((_item, index) => (
-                    <span
-                      class:list={['og-set-dot', { 'is-current': index === sheetIndex }]}
-                    ></span>
-                  ))}
-                </span>
-              </div>
+              {!isStart && (
+                <div class="og-set-progress" aria-hidden="true">
+                  <span class="og-set-label">
+                    Tờ {String(sheetIndex + 1).padStart(2, '0')} / {String(sheets.length).padStart(2, '0')}
+                  </span>
+                  <span class="og-set-dots">
+                    {sheets.map((_item, index) => (
+                      <span
+                        class:list={['og-set-dot', { 'is-current': index === sheetIndex }]}
+                      ></span>
+                    ))}
+                  </span>
+                </div>
+              )}
             </>
           )}
 
           <p class:list={['og-panel-meta', { 'og-panel-meta--home': isHome }]}>
-            {isHome ? 'Global Success 9 · Ôn thi vào 10' : sheet?.meta}
+            {isHome ? 'Global Success 9 · Ôn thi vào 10' : isStart ? '5 chuyển ý · 10 phút' : sheet?.meta}
           </p>
         </div>
         <div class="og-tape" aria-hidden="true"></div>

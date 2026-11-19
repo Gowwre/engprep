@@ -1,0 +1,104 @@
+---
+import SectionHead from './SectionHead.astro';
+
+interface TurnLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  id: string;
+  no: string;
+  title: string;
+  lead: string;
+  aside: string;
+  belief: string;
+  why: string;
+  how: string;
+  test: string;
+  signs: string[];
+  links: TurnLink[];
+  alt?: boolean;
+}
+
+const {
+  id,
+  no,
+  title,
+  lead,
+  aside,
+  belief,
+  why,
+  how,
+  test,
+  signs,
+  links,
+  alt = false
+} = Astro.props;
+---
+
+<section
+  class:list={['section', 'turn-section', alt && 'section-alt']}
+  id={id}
+  data-pagefind-title={title}
+>
+  <div class="container">
+    <SectionHead kicker={`${no} · Chuyển ý`} title={title}>
+      <Fragment set:html={lead} />
+      <p slot="aside" class="section-aside" set:html={aside} />
+    </SectionHead>
+
+    <div class="turn-boundary">
+      <article class="turn-belief">
+        <span class="turn-label">Niềm tin cũ</span>
+        <blockquote set:html={belief} />
+      </article>
+      <article class="turn-why">
+        <span class="turn-label">Và nó có lý</span>
+        <p set:html={why} />
+      </article>
+    </div>
+
+    <div class="turn-mech">
+      <div class="turn-figure">
+        <slot name="figure" />
+      </div>
+      <div class="turn-copy">
+        <slot name="mechanism" />
+      </div>
+    </div>
+
+    <slot name="extra" />
+
+    <div class="turn-actions">
+      <article class="turn-action turn-action--how">
+        <span class="turn-label">Làm thế nào</span>
+        <p set:html={how} />
+      </article>
+      <article class="turn-action turn-action--test">
+        <span class="turn-label">Thử trong 60 giây</span>
+        <p set:html={test} />
+      </article>
+    </div>
+
+    <div class="turn-foot">
+      <div class="turn-signs">
+        <span class="turn-label">Dấu hiệu</span>
+        <ul>
+          {signs.map((sign) => <li set:html={sign} />)}
+        </ul>
+      </div>
+      <div class="turn-links">
+        <span class="turn-label">Tờ liên quan</span>
+        <div class="turn-link-row">
+          {links.map((link) => (
+            <a class="turn-link" href={link.href}>
+              {link.label}
+              <span aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

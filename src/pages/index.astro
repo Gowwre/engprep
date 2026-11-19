@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import EmptyState from '../components/EmptyState.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { getSheet, sheets, totalQuestions } from '../data/sheets';
+import { sitePath } from '../lib/urls';
 import '../styles/home.css';
 
 const tenses = getSheet('tenses');
@@ -73,6 +74,12 @@ const rules = [
           <a class="btn btn-primary" href="#resources" data-home-jump="sheets">Chọn tờ để ôn</a>
           <a class="btn btn-ghost" href="#plan" data-home-jump="path">Xem lộ trình</a>
         </div>
+
+        <a class="hero-start-note" data-accent="start" href={sitePath('start/')}>
+          <span class="hero-start-note-kicker">Mới bắt đầu?</span>
+          Đọc cẩm nang “Đổi cách nghĩ” · 10 phút
+          <span aria-hidden="true">→</span>
+        </a>
 
         <dl class="hero-stats">
           <div><dt>12</dt><dd>thì cần nắm</dd></div>
@@ -235,6 +242,22 @@ const rules = [
         </div>
         <div class="stamp stamp-home" aria-hidden="true">Học<br>mỗi ngày<br><span>10 phút</span></div>
       </div>
+    </div>
+  </section>
+
+  <!-- START HERE -->
+  <section class="home-start" data-accent="start" id="start">
+    <div class="container home-start-inner">
+      <span class="home-start-mark" aria-hidden="true">00</span>
+      <div class="home-start-copy">
+        <p class="home-start-kicker">Bắt đầu ở đây · 10 phút</p>
+        <h2>Đổi cách nghĩ trước khi mở tờ đầu tiên.</h2>
+        <p>Năm chỗ cách học hay lệch, và cách chỉnh lại. Đọc một lượt, rồi chọn tờ để ôn.</p>
+      </div>
+      <a class="home-start-link" href={sitePath('start/')}>
+        Đọc cẩm nang
+        <span aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 

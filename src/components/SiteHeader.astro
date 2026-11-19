@@ -4,7 +4,7 @@ import { getSheet, sheets, type SheetSlug } from '../data/sheets';
 import { sitePath } from '../lib/urls';
 
 interface Props {
-  current?: SheetSlug | 'home' | 'design-system';
+  current?: SheetSlug | 'home' | 'design-system' | 'start';
 }
 
 const { current = 'home' } = Astro.props;
@@ -15,7 +15,12 @@ const navItems = sheets.map((sheet) => ({
   label: sheet.navLabel
 }));
 
-const headerAccent = current === 'home' || current === 'design-system' ? 'tenses' : getSheet(current).accent;
+const headerAccent =
+  current === 'home' || current === 'design-system'
+    ? 'tenses'
+    : current === 'start'
+      ? 'start'
+      : getSheet(current).accent;
 ---
 
 <header class="site-header" data-accent={headerAccent}>

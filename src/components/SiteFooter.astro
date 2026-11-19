@@ -4,7 +4,7 @@ import { sheets, type SheetSlug } from '../data/sheets';
 import { sitePath } from '../lib/urls';
 
 interface Props {
-  current?: SheetSlug | 'home' | 'design-system';
+  current?: SheetSlug | 'home' | 'design-system' | 'start';
 }
 
 const { current = 'home' } = Astro.props;
@@ -29,6 +29,15 @@ const { current = 'home' } = Astro.props;
             aria-current={current === 'home' ? 'page' : undefined}
           >
             Trang chủ
+          </a>
+        </li>
+        <li>
+          <a
+            href={sitePath('start/')}
+            class:list={{ 'is-current': current === 'start' }}
+            aria-current={current === 'start' ? 'page' : undefined}
+          >
+            Đổi cách nghĩ
           </a>
         </li>
         {sheets.map((sheet) => (

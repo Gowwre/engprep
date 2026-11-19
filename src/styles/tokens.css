@@ -310,6 +310,12 @@
   --accent-line: var(--cobalt-line);
 }
 
+[data-accent="start"] {
+  --accent: var(--cocoa);
+  --accent-bg: var(--cocoa-bg);
+  --accent-line: var(--cocoa-line);
+}
+
 /* ---------- Dark theme ---------- */
 
 [data-theme="dark"] {

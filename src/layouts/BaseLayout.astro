@@ -13,8 +13,9 @@ import loraFont from '../assets/fonts/lora-normal-vietnamese.woff2?url';
 interface Props {
   title: string;
   description: string;
-  current?: SheetSlug | 'home' | 'design-system';
+  current?: SheetSlug | 'home' | 'design-system' | 'start';
   pageNav?: SheetNavItem[];
+  pageNavLabel?: string;
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
@@ -28,6 +29,7 @@ const {
   description,
   current = 'home',
   pageNav = [],
+  pageNavLabel,
   ogTitle = title,
   ogDescription = description,
   ogImage = sitePath(`og/${current}.png`),
@@ -36,7 +38,10 @@ const {
   noindex = false
 } = Astro.props;
 
-const sheet = current === 'home' || current === 'design-system' ? null : getSheet(current);
+const sheet =
+  current === 'home' || current === 'design-system' || current === 'start'
+    ? null
+    : getSheet(current);
 const searchCardNo = sheet?.cardNo.split(' ')[0];
 const origin = Astro.site ?? Astro.url;
 const canonical = new URL(Astro.url.pathname, origin).href;
@@ -46,7 +51,9 @@ const resolvedImageAlt =
   ogImageAlt ??
   (sheet
     ? `Bìa tờ “${sheet.title}” của EngPrep`
-    : 'EngPrep — 12 tờ ôn thi tiếng Anh lớp 9');
+    : current === 'start'
+      ? 'Bìa cẩm nang “Đổi cách nghĩ” của EngPrep'
+      : 'EngPrep — 12 tờ ôn thi tiếng Anh lớp 9');
 
 const websiteId = `${siteUrl}#website`;
 const websiteLd = {
@@ -90,6 +97,22 @@ if (sheet) {
       '@type': 'EducationalAudience',
       educationalRole: 'student'
     },
+    isPartOf: {
+      '@id': websiteId
+    }
+  });
+}
+
+if (current === 'start') {
+  graph.push({
+    '@type': 'Article',
+    '@id': `${canonical}#article`,
+    headline: 'Đổi cách nghĩ — Bắt đầu ôn thi lớp 9',
+    description,
+    url: canonical,
+    inLanguage: 'vi',
+    image: ogImageUrl,
+    isAccessibleForFree: true,
     isPartOf: {
       '@id': websiteId
     }
@@ -164,7 +187,7 @@ const favicon =
     <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
 
     <SiteHeader current={current} />
-    {pageNav.length > 0 && <PageNav items={pageNav} />}
+    {pageNav.length > 0 && <PageNav items={pageNav} label={pageNavLabel} />}
 
     <main
       id="main"
