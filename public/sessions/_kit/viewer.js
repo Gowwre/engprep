@@ -28,6 +28,7 @@
 
   const prevBtn = document.getElementById("prev-btn");
   const nextBtn = document.getElementById("next-btn");
+  const notesBtn = document.getElementById("notes-btn");
   const fsBtn = document.getElementById("fs-btn");
 
   if (!stage) return;
@@ -144,6 +145,19 @@
 
   function onEnter() {
     if (!revealCurrent()) go(current + 1);
+  }
+
+  /* ---------------------------------------------------------------
+     Speaker notes
+     --------------------------------------------------------------- */
+
+  function toggleNotes(force) {
+    const on =
+      typeof force === "boolean"
+        ? force
+        : !document.body.classList.contains("show-notes");
+    document.body.classList.toggle("show-notes", on);
+    notesBtn?.setAttribute("aria-pressed", String(on));
   }
 
   /* ---------------------------------------------------------------
@@ -333,6 +347,11 @@
         event.preventDefault();
         openMenu();
         break;
+      case "n":
+      case "N":
+        event.preventDefault();
+        toggleNotes();
+        break;
       case "f":
       case "F":
         event.preventDefault();
@@ -355,6 +374,7 @@
   nextBtn.addEventListener("click", () => go(current + 1));
   menuBtn.addEventListener("click", openMenu);
   menuClose.addEventListener("click", closeMenu);
+  notesBtn?.addEventListener("click", () => toggleNotes());
   menuFs.addEventListener("click", toggleFullscreen);
   fsBtn.addEventListener("click", toggleFullscreen);
 
@@ -533,6 +553,10 @@
 
   if (params.has("menu")) {
     openMenu();
+  }
+
+  if (params.has("notes")) {
+    toggleNotes(true);
   }
 
   if (params.has("audit")) {

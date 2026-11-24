@@ -195,9 +195,6 @@ src/
 │   │   ├── filter.js      # filter + search dùng chung
 │   │   ├── progress.js    # điểm và tiến độ local
 │   │   └── quiz.js        # engine trắc nghiệm dùng chung
-│   ├── generate-og.mjs    # render PNG vào public/og/
-│   ├── generate-pdf.mjs   # render PDF vào public/pdf/
-│   ├── generate-audio.mjs # tạo MP3 TTSMaker vào public/audio/tts/
 │   ├── home.js            # tab trang chủ, tìm tờ, tiến độ
 │   ├── search.js          # tải Pagefind, lọc/nhóm kết quả, bàn phím
 │   ├── site.js            # theme, menu, print, scrollspy
@@ -220,7 +217,7 @@ src/
     └── <slug>.css         # style riêng, chỉ load ở page tương ứng
 ```
 
-Các script ở thư mục `scripts/` gốc repo: `search-integration.mjs` (tạo chỉ mục Pagefind khi build và phục vụ trong dev), `generate-og.mjs`, `generate-pdf.mjs`, `qa-links.mjs`, `qa-search.mjs`.
+Các script ở thư mục `scripts/` gốc repo: `search-integration.mjs` (tạo chỉ mục Pagefind khi build và phục vụ trong dev), `generate-og.mjs` (render PNG vào `public/og/`), `generate-pdf.mjs` (render PDF vào `public/pdf/`), `generate-audio.mjs` (tạo MP3 TTSMaker vào `public/audio/tts/`), `qa-links.mjs`, `qa-search.mjs`.
 
 Mỗi page import `global.css` trước rồi mới import CSS riêng của trang:
 
