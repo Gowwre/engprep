@@ -229,6 +229,23 @@ h1 {
   border-bottom: 0;
 }
 
+.row-main {
+  min-width: 0;
+}
+
+.sentence {
+  margin-bottom: 2px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.sentence .base {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 10px;
+}
+
 .write-row {
   padding: 6px 0;
   border-bottom: 1px solid #ece4d4;
