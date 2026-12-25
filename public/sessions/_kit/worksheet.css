@@ -229,6 +229,29 @@ h1 {
   border-bottom: 0;
 }
 
+.write-row {
+  padding: 6px 0;
+  border-bottom: 1px solid #ece4d4;
+  break-inside: avoid;
+}
+
+.write-row:last-child {
+  border-bottom: 0;
+}
+
+.write-prompt {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.write-row .lines {
+  margin-left: 42px;
+}
+
 .num {
   padding-top: 2px;
   font-family: var(--font-mono);
